@@ -1,0 +1,6 @@
+Package {
+    name: "hello_wasi"
+    version: "0.1.0"
+    entry: "hello_wasi.main"
+    caps: [.Stdio]
+}

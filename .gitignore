@@ -1,0 +1,4 @@
+.blood/
+__pycache__/
+*.wasm
+!templates/**/dist/*.wasm

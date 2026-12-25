@@ -1,0 +1,11 @@
+# blood-wasm
+
+> WebAssembly builds for Blood, maintained by Build on Blood.
+
+- WASM-PROBE.md: measured Blood 0.0.22 WebAssembly target support, exact help output, compiler SHA256, build and runtime results.
+- scripts/probe_wasm.py: reproducible probe; writes results/wasm-probe-<YYYYMMDD>.json.
+- scripts/run_wasi.mjs: runs a wasm32-wasip1 module with Node.js built-in WASI.
+- scripts/call_pure_export.mjs: loads the freestanding pure-export cdylib and checks its exports.
+- templates/hello-wasi/: WASI hello program, caps [.Stdio].
+- templates/pure-export/: caps [] C ABI library built as a wasm32 cdylib.
+- Blood 0.0.22 selects Wasm with --target wasm32-wasip1 or --target wasm32-unknown-unknown; --emit wasm is rejected.

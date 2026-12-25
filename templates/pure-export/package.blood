@@ -1,0 +1,7 @@
+Package {
+    name: "pure_export"
+    version: "0.1.0"
+    src: "src"
+    caps: []
+    ffi: Ffi { symbols: ["bob_add", "bob_fnv1a64"] }
+}
