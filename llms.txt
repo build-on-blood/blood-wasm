@@ -9,3 +9,5 @@
 - templates/hello-wasi/: WASI hello program, caps [.Stdio].
 - templates/pure-export/: caps [] C ABI library built as a wasm32 cdylib.
 - Blood 0.0.22 selects Wasm with --target wasm32-wasip1 or --target wasm32-unknown-unknown; --emit wasm is rejected.
+
+- playground/: zero-server interactive HTML/CSS/JS playground embedding all 6 pure caps: [] Blood Wasm cages (0 imports each, zero CDNs). Verify with: node playground/verify_playground.mjs.

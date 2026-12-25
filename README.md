@@ -44,3 +44,11 @@ Re-run the full probe: `python3 scripts/probe_wasm.py`.
 ## License
 
 [MIT](LICENSE)
+
+## Zero-server Wasm policy playground
+
+[`playground/`](playground/) embeds all 6 pure `caps: []` Blood security cages (36,721 B total Wasm, **0 imports** each, zero external CDNs) with an interactive dark/red BoB UI.
+
+```sh
+node playground/verify_playground.mjs
+```
