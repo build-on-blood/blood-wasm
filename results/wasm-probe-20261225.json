@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "evidence": "MEASURED",
+  "blood_version": "blood 0.0.22 (#22a8a91f, store vintage #97d9c993)",
+  "blood_binary_sha256": "00ef5d447d5caaf6ee633e00cf645aeb4904c7fd9f0e381145721d99067bfc88",
+  "wasm_ld": "Debian LLD 19.1.7",
+  "node": "Node.js v24.24.0",
+  "host": {
+    "os": "Linux 6.12.115+",
+    "arch": "x86_64"
+  },
+  "blood_help": {
+    "exit_code": 0,
+    "stdout": "usage: blood [options] <verb> [args]\n  new        create a package, library, or workspace (--lib, --workspace)\n  check      typecheck & ownership\n  test       run tests (-k, --list, --release, --guard, --asan/--tsan/--ubsan, --seed, --fuzz, --replay)\n  build      compile binary, shared lib, wasm, or IR (-o, --dev, --opt, --lto, --pgo, --asan/--tsan/--ubsan)\n  run        build and run an entry or .blood script (--release, -- ARGS...)\n  lint       soundness, style & dead-code lints (--fix)\n  map        workspace tree, module deps & outline (many PATH|GLOB)\n  show       inspect symbols in one call: source, --sig, --callers\n  profile    1-screen runtime + compiler performance diagnosis\n  bench      statistical benchmark harness & regression gate\n  pkg        manage dependencies (add, remove, update, lock, fetch, why, info)\n  toolchain  manage compiler versions (install, list, default, use)\n\nflags: --db DIR \u00b7 --store-branch NAME \u00b7 --json \u00b7 --color WHEN \u00b7 --no-color \u00b7 --frozen \u00b7 --self-profile \u00b7 -V\nmore:  blood <verb> -h \u00b7 blood --help-all (load cache update daemon lsp guide)\nNew to Blood? Run `blood guide` (language/CLI), `blood guide std` (stdlib cheat sheet), or `blood guide list` (all topics).",
+    "stderr": ""
+  },
+  "blood_build_help": {
+    "exit_code": 0,
+    "stdout": "usage: blood build [ENTRY] [-o OUT] [--dev | --release] [--emit exe|dylib|cdylib|staticlib|ir] [--opt 0|1|2|3|s|z] [--lto off|thin|full] [--pgo off|generate[=DIR]|use=PATH] [--asan | --tsan | --ubsan] [--symbols] [--emit-header PATH] [--rt-prefix NAME] [--state-type TYPE] [--target TRIPLE]\nflags: --dev --release --emit=VAL --opt=VAL --lto=VAL --pgo=VAL --asan --tsan --ubsan --symbols --emit-header=VAL --rt-prefix=VAL --state-type=VAL -o=VAL --target=VAL\nglobal: --db DIR, --store-branch NAME, --json, --color WHEN, --no-color, --format=tty|compact|json, --frozen, --self-profile, --self-profile-json, --self-profile-trace FILE, --all-errors",
+    "stderr": ""
+  },
+  "emit_lists_wasm": false,
+  "unknown_target_probe": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "error: unrecognized target 'wasm64-unknown-unknown'\nsupported: macos-arm64, macos-x64, linux-x64, linux-arm64, windows-x64, windows-arm64, wasm32-unknown, wasm32-wasi, ios-arm64, ios-sim-arm64, maccatalyst-arm64, tvos-arm64, tvos-sim-arm64, visionos-arm64, visionos-sim-arm64, watchos-arm64, watchos-sim-arm64, android-arm64 (or an LLVM triple such as x86_64-unknown-linux-musl)"
+  },
+  "builds": {
+    "hello-wasi wasm32-wasip1": {
+      "command": "blood build --target wasm32-wasip1 --release --opt 2 --db <fresh-temp-db> -o <tmp>/hello-wasi.wasm",
+      "build_1": {
+        "exit_code": 0,
+        "stdout": "ok: built hello_wasi.main -> <tmp>/hello-wasi-a/hello-wasi.wasm",
+        "stderr": ""
+      },
+      "build_2_exit_code": 0,
+      "file_kind": "WebAssembly (wasm) binary module version 0x1",
+      "size_bytes": 4660,
+      "build_1_sha256": "6680e9c2458e9b754a26a07babeef5d08e6e905a5f854764a3ce8fe3e7cc2fdc",
+      "build_2_sha256": "6680e9c2458e9b754a26a07babeef5d08e6e905a5f854764a3ce8fe3e7cc2fdc",
+      "byte_identical": true
+    },
+    "hello-wasi wasm32-unknown-unknown": {
+      "command": "blood build --target wasm32-unknown-unknown --release --opt 2 --db <fresh-temp-db> -o <tmp>/hello-freestanding.wasm",
+      "build_1": {
+        "exit_code": 0,
+        "stdout": "ok: built hello_wasi.main -> <tmp>/hello-freestanding-a/hello-freestanding.wasm",
+        "stderr": ""
+      },
+      "build_2_exit_code": 0,
+      "file_kind": "WebAssembly (wasm) binary module version 0x1",
+      "size_bytes": 3670,
+      "build_1_sha256": "541ae0725914e95e9bda1bfe338e9de650c8e7dfdd0c85c7dc490e715cef57e5",
+      "build_2_sha256": "541ae0725914e95e9bda1bfe338e9de650c8e7dfdd0c85c7dc490e715cef57e5",
+      "byte_identical": true
+    },
+    "pure-export wasm32-unknown-unknown cdylib": {
+      "command": "blood build pure_export --target wasm32-unknown-unknown --release --opt 2 --emit cdylib --db <fresh-temp-db> -o <tmp>/pure-export.wasm",
+      "build_1": {
+        "exit_code": 0,
+        "stdout": "ok: built pure_export -> <tmp>/pure-export-a/pure-export.wasm",
+        "stderr": ""
+      },
+      "build_2_exit_code": 0,
+      "file_kind": "WebAssembly (wasm) binary module version 0x1",
+      "size_bytes": 2799,
+      "build_1_sha256": "39e87b884c88ef633747506ac14bdb17cc029b5b3654ca1865fe325a0146c82b",
+      "build_2_sha256": "39e87b884c88ef633747506ac14bdb17cc029b5b3654ca1865fe325a0146c82b",
+      "byte_identical": true
+    }
+  },
+  "emit_wasm_probe": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "build wants exe, dylib, cdylib, staticlib or ir, not 'wasm'\nusage: blood build [ENTRY] [-o OUT] [--dev | --release] [--emit exe|dylib|cdylib|staticlib|ir] [--opt 0|1|2|3|s|z] [--lto off|thin|full] [--pgo off|generate[=DIR]|use=PATH] [--asan | --tsan | --ubsan] [--symbols] [--emit-header PATH] [--rt-prefix NAME] [--state-type TYPE] [--target TRIPLE]\nflags: --dev --release --emit=VAL --opt=VAL --lto=VAL --pgo=VAL --asan --tsan --ubsan --symbols --emit-header=VAL --rt-prefix=VAL --state-type=VAL -o=VAL --target=VAL\nglobal: --db DIR, --store-branch NAME, --json, --color WHEN, --no-color, --format=tty|compact|json, --frozen, --self-profile, --self-profile-json, --self-profile-trace FILE, --all-errors"
+  },
+  "blood_test": {
+    "hello-wasi": {
+      "exit_code": 0,
+      "summary": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+    },
+    "pure-export": {
+      "exit_code": 0,
+      "summary": "ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0"
+    }
+  },
+  "runtime": {
+    "hello_wasi_node_wasi": {
+      "exit_code": 0,
+      "stdout": "hello from blood wasm",
+      "stderr": ""
+    },
+    "pure_export_node": {
+      "exit_code": 0,
+      "stdout": "imports=0 exports=__blood_last_trap_ptr,__wasm_call_ctors,blood_alloc,blood_free,bob_add,bob_fnv1a64,memory\nok bob_add(2, 3): got 5 want 5\nok bob_add saturates: got 18446744073709551615 want 18446744073709551615\nok bob_fnv1a64(foobar): got 9625390261332436968 want 9625390261332436968\nok bob_fnv1a64 reference vector: got 9625390261332436968 want 9625390261332436968",
+      "stderr": ""
+    }
+  },
+  "failures": [],
+  "verdict": "PASS",
+  "measured_at_utc": "2026-12-25T18:05:16Z",
+  "repro_command": "python3 scripts/probe_wasm.py"
+}
